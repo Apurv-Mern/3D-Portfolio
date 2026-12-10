@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Apurv Gupta — Full Stack Developer | 3D Portfolio</title>
+    <meta name="claude:search" content="An interactive 3D portfolio game: drive a small red car around a bright low-poly island and stop in glowing rings to read about education, work experience, skills, projects, certifications and contact details. Jump ramps, hit boost pads, collect stars, knock over voxel letters and tech cubes, switch to night to see street lights, headlights and a lighthouse, or call in a rainstorm with lightning. A classic resume view is one click away. Similar to a driving-game portfolio website." />
+    <meta name="description" content="Interactive 3D portfolio of Apurv Gupta, Full Stack (MERN) Developer. Drive around an island to explore experience, projects and skills." />
+    <meta name="theme-color" content="#a9d6f5" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ef4444'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='900' fill='white'>AG</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <!-- Intro / loading -->
+    <div id="intro" class="overlay">
+      <div class="intro-card">
+        <div class="intro-badge">Interactive Portfolio</div>
+        <h1 id="intro-name"></h1>
+        <p id="intro-role" class="intro-role"></p>
+        <p id="intro-summary" class="intro-summary"></p>
+        <div class="intro-controls">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows <span>drive</span></div>
+          <div><kbd>Space</kbd> <span>drift</span></div>
+          <div><kbd>Shift</kbd> <span>boost</span></div>
+          <div><kbd>E</kbd> <span>open zone</span></div>
+          <div>🚀 <span>hit ramps &amp; boost pads, collect ⭐</span></div>
+        </div>
+        <div class="intro-actions">
+          <button id="start-btn" class="btn btn-primary" disabled>Loading…</button>
+          <button id="intro-resume-btn" class="btn btn-ghost">View classic resume</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <header id="hud-top" class="hud hidden">
+      <div class="brand">
+        <div class="brand-logo">AG</div>
+        <div>
+          <div class="brand-name" id="brand-name"></div>
+          <div class="brand-role" id="brand-role"></div>
+        </div>
+      </div>
+      <nav class="hud-actions">
+        <div class="travel">
+          <button id="travel-btn" class="chip" title="Quick travel">🧭 <span class="label">Quick travel</span></button>
+          <div id="travel-menu" class="travel-menu hidden"></div>
+        </div>
+        <button id="resume-btn" class="chip" title="Classic resume">📄 <span class="label">Resume</span></button>
+        <button id="paint-btn" class="chip" title="Change car colour (C)">🎨 <span class="label">Paint</span></button>
+        <button id="rain-btn" class="chip" title="Rain (Q)">🌧️</button>
+        <button id="night-btn" class="chip" title="Day / night (N)">🌙</button>
+        <button id="mute-btn" class="chip" title="Sound (M)">🔊</button>
+        <button id="reset-btn" class="chip" title="Reset (R)">↺</button>
+      </nav>
+    </header>
+
+    <div id="zone-prompt" class="zone-prompt hidden">
+      <div class="zp-dot"></div>
+      <div>
+        <div class="zp-title"></div>
+        <div class="zp-hint"></div>
+      </div>
+      <button class="zp-btn">Open <kbd>E</kbd></button>
+    </div>
+
+    <div id="help" class="help hud hidden">
+      <div><kbd>WASD</kbd> drive · <kbd>Space</kbd> drift · <kbd>Shift</kbd> boost · <kbd>E</kbd> open · <kbd>R</kbd> reset · <kbd>N</kbd> night · <kbd>Q</kbd> rain · <kbd>C</kbd> paint · <kbd>M</kbd> sound</div>
+    </div>
+
+    <div id="minimap-wrap" class="hud hidden">
+      <canvas id="minimap" width="360" height="360"></canvas>
+      <div class="speed"><span id="speed">0</span> km/h</div>
+    </div>
+
+    <div id="discover" class="discover hud hidden">
+      <span>📍 Zones <b id="discover-count">0</b>/<span id="discover-total">0</span></span>
+      <span>⭐ Stars <b id="star-count">0</b>/<span id="star-total">0</span></span>
+    </div>
+
+    <div id="joystick" class="joystick hidden"><div id="joystick-knob"></div></div>
+
+    <!-- Info panel -->
+    <aside id="panel" class="panel" aria-hidden="true">
+      <button class="panel-close" aria-label="Close">✕</button>
+      <div class="panel-body"></div>
+    </aside>
+
+    <!-- Classic resume view -->
+    <div id="resume" class="overlay resume hidden">
+      <div class="resume-sheet">
+        <button class="panel-close resume-close" aria-label="Close">✕</button>
+        <div id="resume-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
